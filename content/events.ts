@@ -36,8 +36,8 @@ export const events: z.input<typeof EventSeries>[] = [
   },
   {
     slug: "executive-committee",
-    image: "feature-officers",
-    imageAlt: "A lectern with a gavel and a U.S. flag in a formal meeting room.",
+    image: "feature-executive-committee",
+    imageAlt: "Post members meeting around tables in a community hall, with a U.S. flag in the corner.",
     title: "Post Executive Committee Meeting",
     summary: "Monthly meeting of the Post's executive committee.",
     kind: "meeting",

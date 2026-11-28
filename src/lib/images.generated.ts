@@ -85,6 +85,15 @@ export const images = {
       1200
     ]
   },
+  "feature-executive-committee": {
+    "width": 1412,
+    "height": 941,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
   "feature-flag-retirement": {
     "width": 1536,
     "height": 1024,
