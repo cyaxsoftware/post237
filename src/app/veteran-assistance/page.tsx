@@ -3,6 +3,7 @@ import Link from "next/link";
 import { A } from "@/components/A";
 import { CrisisBox } from "@/components/CrisisBox";
 import { PageMasthead } from "@/components/PageMasthead";
+import { findImage, Picture } from "@/components/Picture";
 import { ResourceList } from "@/components/ResourceCard";
 import { getServices, getSite } from "@/lib/content";
 import styles from "./help.module.css";
@@ -17,6 +18,9 @@ const tel = (phone: string) => `tel:+1${phone.replace(/\D/g, "")}`;
 
 export default async function GetHelpPage() {
   const [svc, site] = await Promise.all([getServices(), getSite()]);
+  const claimsImage = findImage("feature-va-claims");
+  const honorImage = findImage("feature-honor-guard");
+  const flagImage = findImage("feature-flag-retirement");
 
   return (
     <>
@@ -34,6 +38,14 @@ export default async function GetHelpPage() {
             <h2 id="claims-title" className="section-title">
               Help with VA claims and benefits
             </h2>
+            {claimsImage && (
+              <Picture
+                name={claimsImage}
+                alt="A veteran and a volunteer going over paperwork together at a table."
+                sizes="(min-width: 64rem) 40vw, 100vw"
+                className={styles.feature}
+              />
+            )}
             <p className={styles.lede}>
               Accredited representatives can file and track VA disability claims and appeals for you, free of charge.
             </p>
@@ -71,6 +83,9 @@ export default async function GetHelpPage() {
           <ul role="list" className={styles.services}>
             <li>
               <Link href="/services/honor-guard" className={styles.service}>
+                {honorImage && (
+                  <Picture name={honorImage} alt="" sizes="10rem" className={styles.thumb} />
+                )}
                 <span className={styles.serviceName}>
                   Honor Guard &amp; Funeral Honors <span aria-hidden="true">›</span>
                 </span>
@@ -81,6 +96,7 @@ export default async function GetHelpPage() {
             </li>
             <li>
               <Link href="/services/flag-retirement" className={styles.service}>
+                {flagImage && <Picture name={flagImage} alt="" sizes="10rem" className={styles.thumb} />}
                 <span className={styles.serviceName}>
                   Flag Retirement <span aria-hidden="true">›</span>
                 </span>

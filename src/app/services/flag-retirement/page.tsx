@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { A } from "@/components/A";
 import { PageMasthead } from "@/components/PageMasthead";
+import { findImage, Picture } from "@/components/Picture";
 import { getServices } from "@/lib/content";
 import styles from "../services.module.css";
 
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 
 export default async function FlagRetirementPage() {
   const { flagRetirement: fr } = await getServices();
+  const image = findImage("feature-flag-retirement");
 
   return (
     <>
@@ -20,6 +22,15 @@ export default async function FlagRetirementPage() {
       </PageMasthead>
 
       <div className="page">
+        {image && (
+          <Picture
+            name={image}
+            alt="Hands folding a worn U.S. flag into a triangle."
+            sizes="(min-width: 48rem) 46rem, 100vw"
+            priority
+            className={`${styles.feature} ${styles.featureNarrow}`}
+          />
+        )}
         <h2 className="section-title">Flag drop boxes</h2>
         <ol role="list" className={styles.boxes}>
           {fr.dropBoxes.map((b) => (

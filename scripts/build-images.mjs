@@ -22,8 +22,9 @@ const images = [
   { name: "veteran-statue", master: "veteran-statue.png", widths: [480, 800, 1200, 1600] },
 ];
 
-// Program images by convention: assets/program-<slug>.png, cropped to 3:2 around the centre.
-for (const file of (await readdir("assets")).filter((f) => /^program-[a-z0-9-]+\.png$/.test(f)).sort()) {
+// Program and page feature images by convention: assets/program-<slug>.png and
+// assets/feature-<name>.png, cropped to 3:2 around the centre.
+for (const file of (await readdir("assets")).filter((f) => /^(program|feature)-[a-z0-9-]+\.png$/.test(f)).sort()) {
   images.push({
     name: file.replace(/\.png$/, ""),
     master: file,

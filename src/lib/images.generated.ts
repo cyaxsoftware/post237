@@ -47,6 +47,33 @@ export const images = {
       1600
     ]
   },
+  "feature-flag-retirement": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "feature-honor-guard": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "feature-va-claims": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
   "program-amateur-radio": {
     "width": 1536,
     "height": 1024,

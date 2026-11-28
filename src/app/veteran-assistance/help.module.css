@@ -25,9 +25,12 @@
 }
 
 .service {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr;
+  column-gap: var(--space-2);
+  row-gap: 0.25rem;
+  align-content: start;
   padding: var(--space-2) 0;
   border-top: 3px solid var(--color-brass);
   color: var(--color-ink);
@@ -60,4 +63,24 @@
   .services {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+.service > picture {
+  grid-row: span 2;
+}
+
+.thumb {
+  width: 8.5rem;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.feature {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 3px rgb(16 27 41 / 0.18);
 }

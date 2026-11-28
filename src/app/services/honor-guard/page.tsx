@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { A } from "@/components/A";
 import { PageMasthead } from "@/components/PageMasthead";
+import { findImage, Picture } from "@/components/Picture";
 import { ResourceList } from "@/components/ResourceCard";
 import { PanelSection, SideLayout } from "@/components/SideLayout";
 import { getServices, getSite } from "@/lib/content";
@@ -18,6 +19,7 @@ const tel = (phone: string) => `tel:+1${phone.replace(/\D/g, "")}`;
 export default async function HonorGuardPage() {
   const [svc, site] = await Promise.all([getServices(), getSite()]);
   const hg = svc.honorGuard;
+  const image = findImage("feature-honor-guard");
 
   return (
     <>
@@ -54,6 +56,15 @@ export default async function HonorGuardPage() {
           </>
         }
       >
+        {image && (
+          <Picture
+            name={image}
+            alt="White-gloved hands presenting a folded U.S. flag to a family member."
+            sizes="(min-width: 64rem) 46rem, 100vw"
+            priority
+            className={styles.feature}
+          />
+        )}
         <section aria-labelledby="honors-title">
           <h2 id="honors-title" className="section-title">
             Arranging military funeral honors
