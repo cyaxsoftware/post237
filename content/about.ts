@@ -22,7 +22,8 @@ export const about: z.input<typeof About> = {
     {
       heading: "Post 237's founding",
       body: [
-        "Post 237 was chartered in 1920. Its founders had all served in some way in the Great War, and many Pleasanton streets are named after them.",
+        "Post 237 held its first meeting on June 19, 1920, at Pleasanton City Hall, the building on Main Street that is now the Museum on Main. The Post was chartered that same year.",
+        "Its founders had all served in some way in the Great War, and many Pleasanton streets are named after them.",
       ],
     },
     {
@@ -52,6 +53,16 @@ export const about: z.input<typeof About> = {
       ],
     },
   ],
+  timeline: [
+    { when: "1919", what: "The American Legion is chartered by Congress." },
+    { when: "June 19, 1920", what: "Post 237 holds its first meeting at Pleasanton City Hall, now the Museum on Main." },
+    { when: "1920", what: "Post 237 is chartered." },
+    { when: "June 1927", what: "William Randolph Hearst visits the Post and signs its ledger." },
+    { when: "1932", what: "Cornerstone of the Veterans Memorial Building." },
+    { when: "1940s", what: "The hall serves as the local USO during World War II." },
+    { when: "2007", what: "The Veterans Memorial Building is renovated." },
+    { when: "November 12, 2016", what: "The Pleasanton Veterans Memorial is dedicated at Pioneer Cemetery." },
+  ],
   memorial: {
     intro:
       "The Pleasanton Veterans Memorial at Pioneer Cemetery is dedicated to the veterans of Pleasanton: a place where visitors can reflect on the pride, privilege and responsibility of being an American, remember past veterans and honor those serving today.",
@@ -62,12 +73,34 @@ export const about: z.input<typeof About> = {
       mapUrl: "https://www.google.com/maps/search/?api=1&query=5780+Sunol+Blvd+Pleasanton+CA+94566",
     },
     visit: "Visitors are invited to stop by, read the names of Pleasanton's veterans aloud, and pause beside the flag.",
+    sections: [
+      {
+        heading: "The memorial",
+        body: [
+          "At its center, a life-sized bronze World War II Marine kneels on a six-sided granite platform, his hand resting on a battlefield cross: an M-1 rifle planted barrel-down with a helmet on top. The sculptor, Ron Petitt, is a Vietnam Army veteran.",
+          "Beneath the figure, a six-pointed red granite star carries the emblems of the five military branches and the Merchant Marine. The pedestal bears the name, rank, branch and date of death of 22 Pleasanton veterans. Pioneer Cemetery is the resting place of at least 565 veterans, including at least two from the Civil War.",
+          "Seven flagpoles stand behind the sculpture. The 22-foot center pole flies the Stars and Stripes with the POW-MIA flag; the others fly the flags of each branch and the Merchant Marine. Polished granite monoliths at their bases carry etched scenes from each service's history, and the center stone is inscribed with words from Lincoln's Second Inaugural Address. Three black granite benches face the memorial, and the walk in front reads: Here We Mark the Price of Freedom.",
+        ],
+      },
+      {
+        heading: "How it was built",
+        body: [
+          "Veterans of Foreign Wars Post 6298 and American Legion Post 237 led the effort, forming the Pleasanton Veterans Memorial Committee. It took three years from idea to dedication.",
+          "The $475,000 project, including the City's site preparation and access roads, was funded by more than 270 donations from the community. Mattos Monuments of Hayward worked on the early design with local veterans, and Coldspring of Minnesota fabricated the memorial.",
+        ],
+      },
+    ],
+    credit: {
+      label: "Photos and details: Pleasanton Cultural Arts Council",
+      url: "https://pleasantonarts.org/public-art/pleasanton-veterans-memorial/",
+    },
   },
   verify: [
-    "Historian: review all history text (charter 1920, cornerstone 1932, 2007 renovation, the 1927 Hearst visit, USO / theater / senior center uses).",
+    "Historian: review all history text (first meeting June 19, 1920 at City Hall, charter 1920, cornerstone 1932, 2007 renovation, the 1927 Hearst visit, USO / theater / senior center uses).",
     "Historian: the Past Events page mentions a Post 237 centennial in 2022, which doesn't match a 1920 charter.",
     "Which Pleasanton streets are named after the founders? (would make a good addition)",
-    "Memorial: who built and maintains it, and real photos to replace the placeholder image.",
+    "Memorial photos and details come from the Pleasanton Cultural Arts Council (pleasantonarts.org): confirm permission to use the photos.",
+    "Memorial: who maintains it today.",
     "Memorial dedication gallery: the old site's SmugMug link uses a retired Flash viewer; provide a current album link.",
     "The Post's own mission statement, if it has one.",
   ],

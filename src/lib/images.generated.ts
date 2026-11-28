@@ -47,6 +47,34 @@ export const images = {
       1600
     ]
   },
+  "memorial-overview": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "memorial-marine": {
+    "width": 1440,
+    "height": 1920,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "memorial-lincoln": {
+    "width": 1440,
+    "height": 1920,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
   "feature-flag-retirement": {
     "width": 1536,
     "height": 1024,
@@ -57,15 +85,6 @@ export const images = {
     ]
   },
   "feature-honor-guard": {
-    "width": 1536,
-    "height": 1024,
-    "widths": [
-      480,
-      800,
-      1200
-    ]
-  },
-  "feature-memorial": {
     "width": 1536,
     "height": 1024,
     "widths": [

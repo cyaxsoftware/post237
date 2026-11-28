@@ -20,6 +20,15 @@ const images = [
   { name: "legion-emblem", master: "official-legion-emblem.png", widths: [64, 128, 192], lossless: true },
   { name: "saturday-coffee", master: "saturday-coffee.png", widths: [480, 800, 1200] },
   { name: "veteran-statue", master: "veteran-statue.png", widths: [480, 800, 1200, 1600] },
+  // Pleasanton Veterans Memorial photos: Pleasanton Cultural Arts Council (pleasantonarts.org), credited on the page.
+  {
+    name: "memorial-overview",
+    master: "memorial-overview.jpg",
+    crop: { centerX: 0.5, aspect: 3 / 2 },
+    widths: [480, 800, 1200, 1600],
+  },
+  { name: "memorial-marine", master: "memorial-marine.jpg", widths: [400, 700, 1000] },
+  { name: "memorial-lincoln", master: "memorial-lincoln.jpg", widths: [400, 700, 1000] },
 ];
 
 // Program and page feature images by convention: assets/program-<slug>.png and

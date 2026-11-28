@@ -1,8 +1,15 @@
 .list {
+  display: grid;
+  gap: 0 var(--space-5);
   list-style: none;
-  margin: 0;
+  margin: 0 0 var(--space-3);
   padding: 0;
-  max-width: var(--measure);
+}
+
+@media (min-width: 48rem) {
+  .list {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .item {

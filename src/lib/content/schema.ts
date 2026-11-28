@@ -250,11 +250,16 @@ export const About = z.object({
   intro: z.string().min(1),
   pillars: z.array(z.object({ name: z.string(), text: z.string() })).length(4),
   history: z.array(Section).min(1),
+  /** Key dates for the history timeline, oldest first. `when` is display text, e.g. "June 19, 1920". */
+  timeline: z.array(z.object({ when: z.string(), what: z.string() })).default([]),
   memorial: z.object({
     intro: z.string(),
     dedicated: LocalDate,
     location: z.object({ name: z.string(), address: z.string(), mapUrl: Url }),
     visit: z.string(),
+    sections: z.array(Section).default([]),
+    /** Photo credit for the memorial images. */
+    credit: z.object({ label: z.string(), url: Url }).optional(),
     gallery: z.object({ label: z.string(), url: Url }).optional(),
   }),
   verify: Verify,

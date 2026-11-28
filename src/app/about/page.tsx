@@ -28,7 +28,7 @@ const more: { href: string; label: string; text: string; image?: ImageName }[] =
     href: "/about/veterans-memorial",
     label: "Pleasanton Veterans Memorial",
     text: "The memorial to Pleasanton's veterans at Pioneer Cemetery.",
-    image: findImage("feature-memorial"),
+    image: "memorial-overview",
   },
   {
     href: "/donate/impact",
