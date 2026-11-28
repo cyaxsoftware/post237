@@ -1,3 +1,4 @@
+import { A } from "@/components/A";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -38,7 +39,7 @@ export default async function ArchivePage() {
                   <ul className={styles.links}>
                     {series.links.map((l) => (
                       <li key={l.url}>
-                        <a href={l.url}>{l.label}</a>
+                        <A href={l.url}>{l.label}</A>
                       </li>
                     ))}
                   </ul>

@@ -16,4 +16,5 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - **UI:** the owner reviews UI locally (`npm run dev`) before anything is pushed or a PR is opened.
 - **Content:** pages read data only through `src/lib/content`; content files are the interim source until Supabase (#16). Record unverified facts and conflicts in issue #15, never silently pick one.
 - **Design inputs:** `docs/START_HERE.md`, `docs/POST237_STYLE_GUIDE.md`, `docs/reference/`. Image masters in `assets/`.
+- **Links:** use `A` (`src/components/A.tsx`) or `ButtonLink` for every link, never a raw `<a>`; external http(s) links open in a new tab. A test enforces this.
 - **Forms:** public forms must never request service documents or payment details (FR-11). Post forms only to this site's own endpoints.

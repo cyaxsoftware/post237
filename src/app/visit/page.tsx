@@ -1,3 +1,4 @@
+import { A } from "@/components/A";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -51,20 +52,20 @@ export default async function VisitPage() {
             <strong>Entrance:</strong> {site.entrance}
           </p>
           <p>
-            <a href={site.mapUrl} className="more-link">
+            <A href={site.mapUrl} className="more-link">
               Get directions <span aria-hidden="true">›</span>
-            </a>
+            </A>
           </p>
 
           <h2 className={styles.panelTitle}>Call or write</h2>
           <p>
-            <a href={tel(site.phone)} className={styles.big}>
+            <A href={tel(site.phone)} className={styles.big}>
               {site.phone}
-            </a>
+            </A>
             {site.email && (
               <>
                 <br />
-                <a href={`mailto:${site.email}`}>{site.email}</a>
+                <A href={`mailto:${site.email}`}>{site.email}</A>
               </>
             )}
           </p>
@@ -108,7 +109,7 @@ export default async function VisitPage() {
               occurrences={upcoming}
               empty={
                 <>
-                  No public gatherings are posted right now. Call <a href={tel(site.phone)}>{site.phone}</a>.
+                  No public gatherings are posted right now. Call <A href={tel(site.phone)}>{site.phone}</A>.
                 </>
               }
             />
@@ -142,7 +143,7 @@ export default async function VisitPage() {
             </h2>
             <p>
               The {site.building} is owned and managed by the City of Pleasanton, not by the Post. For event rentals,
-              see the <a href={site.cityRentalUrl}>City of Pleasanton event venues page</a>.
+              see the <A href={site.cityRentalUrl}>City of Pleasanton event venues page</A>.
             </p>
           </section>
         </div>

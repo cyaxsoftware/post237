@@ -1,3 +1,4 @@
+import { A } from "@/components/A";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ButtonLink } from "@/components/Button";
@@ -55,11 +56,11 @@ export default async function JoinPage() {
             </PanelSection>
             <PanelSection title="Questions?">
               <p>
-                <a href={tel(site.phone)}>{site.phone}</a>
+                <A href={tel(site.phone)}>{site.phone}</A>
                 {email && (
                   <>
                     <br />
-                    <a href={`mailto:${email}`}>{email}</a>
+                    <A href={`mailto:${email}`}>{email}</A>
                   </>
                 )}
               </p>
@@ -73,13 +74,13 @@ export default async function JoinPage() {
           </h2>
           <ol className={styles.steps}>
             <li>
-              <strong>Join online.</strong> Go to <a href={m.joinUrl}>legion.org/join</a>, confirm your eligibility and
+              <strong>Join online.</strong> Go to <A href={m.joinUrl}>legion.org/join</A>, confirm your eligibility and
               pay your dues. You&apos;ll receive a Legion membership number. Already a Legionnaire in another post? Skip
               this step.
             </li>
             <li>
               <strong>Email us to transfer.</strong> Send an email to{" "}
-              {email ? <a href={transferHref}>{email}</a> : "the Post"} with:
+              {email ? <A href={transferHref}>{email}</A> : "the Post"} with:
               <ul className={styles.fields}>
                 {m.transfer.fields.map((f) => (
                   <li key={f}>{f}</li>
@@ -97,7 +98,7 @@ export default async function JoinPage() {
             </li>
           </ol>
           <p className={styles.inPerson}>
-            Prefer to join in person? Call <a href={tel(site.phone)}>{site.phone}</a> or come to Saturday coffee and
+            Prefer to join in person? Call <A href={tel(site.phone)}>{site.phone}</A> or come to Saturday coffee and
             we&apos;ll help you.
           </p>
         </section>
@@ -126,13 +127,13 @@ export default async function JoinPage() {
             {records && (
               <>
                 {" "}
-                Need a copy of your DD-214? <a href={records.url}>Request your records from the National Archives</a>.
+                Need a copy of your DD-214? <A href={records.url}>Request your records from the National Archives</A>.
               </>
             )}
           </p>
           {faq && (
             <p>
-              More about membership: <a href={faq.url}>{faq.label}</a>.
+              More about membership: <A href={faq.url}>{faq.label}</A>.
             </p>
           )}
         </section>

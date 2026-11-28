@@ -1,3 +1,4 @@
+import { A } from "@/components/A";
 import Link from "next/link";
 import { connection } from "next/server";
 import { ButtonLink } from "@/components/Button";
@@ -86,7 +87,7 @@ export default async function HomePage() {
             occurrences={upcoming}
             empty={
               <>
-                No other events are posted right now. Call <a href={`tel:+1${site.phone.replace(/\D/g, "")}`}>{site.phone}</a>{" "}
+                No other events are posted right now. Call <A href={`tel:+1${site.phone.replace(/\D/g, "")}`}>{site.phone}</A>{" "}
                 for the latest schedule.
               </>
             }

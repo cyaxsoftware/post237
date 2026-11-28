@@ -1,3 +1,4 @@
+import { A } from "@/components/A";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -67,7 +68,7 @@ export default async function EventPage({ params }: Props) {
               {event.location.mapUrl && (
                 <>
                   <br />
-                  <a href={event.location.mapUrl}>Directions</a>
+                  <A href={event.location.mapUrl}>Directions</A>
                 </>
               )}
             </dd>
@@ -84,11 +85,11 @@ export default async function EventPage({ params }: Props) {
                   <br />
                 </>
               )}
-              <a href={`tel:+1${contactPhone.replace(/\D/g, "")}`}>{contactPhone}</a>
+              <A href={`tel:+1${contactPhone.replace(/\D/g, "")}`}>{contactPhone}</A>
               {event.contact?.email && (
                 <>
                   <br />
-                  <a href={`mailto:${event.contact.email}`}>{event.contact.email}</a>
+                  <A href={`mailto:${event.contact.email}`}>{event.contact.email}</A>
                 </>
               )}
             </dd>
@@ -103,9 +104,9 @@ export default async function EventPage({ params }: Props) {
           </dl>
           {event.registrationUrl && !over && (
             <p>
-              <a href={event.registrationUrl} className="more-link">
+              <A href={event.registrationUrl} className="more-link">
                 Register <span aria-hidden="true">›</span>
-              </a>
+              </A>
             </p>
           )}
         </aside>
@@ -134,7 +135,7 @@ export default async function EventPage({ params }: Props) {
             <ul className={detail.links}>
               {event.links.map((l) => (
                 <li key={l.url}>
-                  <a href={l.url}>{l.label}</a>
+                  <A href={l.url}>{l.label}</A>
                 </li>
               ))}
             </ul>

@@ -1,3 +1,4 @@
+import { A } from "@/components/A";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -63,7 +64,7 @@ export default async function EventsPage() {
           </h2>
           <p className={styles.note}>
             The next two months, including any cancellations or changes. Check back before you come, or call{" "}
-            <a href={`tel:+1${site.phone.replace(/\D/g, "")}`}>{site.phone}</a>.
+            <A href={`tel:+1${site.phone.replace(/\D/g, "")}`}>{site.phone}</A>.
           </p>
           {byMonth.size === 0 ? (
             <EventList occurrences={[]} empty="No events are scheduled in the next two months." />

@@ -1,3 +1,4 @@
+import { A } from "@/components/A";
 import Link from "next/link";
 import { getSite } from "@/lib/content";
 import { ButtonLink } from "./Button";
@@ -34,7 +35,7 @@ export async function SiteFooter() {
             {a.city}, {a.state} {a.zip}
           </address>
           <p>
-            <a href={site.mapUrl}>Directions</a> · {site.entrance}
+            <A href={site.mapUrl}>Directions</A> · {site.entrance}
           </p>
         </section>
 
@@ -43,11 +44,11 @@ export async function SiteFooter() {
             Contact
           </h2>
           <p>
-            <a href={tel(site.phone)}>{site.phone}</a>
+            <A href={tel(site.phone)}>{site.phone}</A>
             {site.email && (
               <>
                 <br />
-                <a href={`mailto:${site.email}`}>{site.email}</a>
+                <A href={`mailto:${site.email}`}>{site.email}</A>
               </>
             )}
           </p>
@@ -63,10 +64,10 @@ export async function SiteFooter() {
           <ul role="list" className={styles.social}>
             {site.social.map((s) => (
               <li key={s.network}>
-                <a href={s.url} rel="noopener">
+                <A href={s.url}>
                   {s.network}
                   <span className={styles.handle}> {s.handle}</span>
-                </a>
+                </A>
               </li>
             ))}
           </ul>

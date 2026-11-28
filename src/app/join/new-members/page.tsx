@@ -1,3 +1,4 @@
+import { A } from "@/components/A";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageMasthead } from "@/components/PageMasthead";
@@ -69,11 +70,11 @@ export default async function NewMembersPage() {
                 questions.
               </p>
               <p>
-                <a href={tel(site.phone)}>{site.phone}</a>
+                <A href={tel(site.phone)}>{site.phone}</A>
                 {site.email && (
                   <>
                     <br />
-                    <a href={`mailto:${site.email}`}>{site.email}</a>
+                    <A href={`mailto:${site.email}`}>{site.email}</A>
                   </>
                 )}
               </p>
@@ -133,7 +134,7 @@ export default async function NewMembersPage() {
           </ul>
           <p>
             Members of the color and honor guard also wear a white shirt and black pants. Covers and other Legion
-            items are sold by <a href="https://emblem.legion.org">American Legion Flag &amp; Emblem</a>.
+            items are sold by <A href="https://emblem.legion.org">American Legion Flag &amp; Emblem</A>.
           </p>
         </section>
 
@@ -149,9 +150,9 @@ export default async function NewMembersPage() {
               <Link href="/programs">Programs you can help with</Link>
             </li>
             <li>
-              <a href="https://calegion.org/resource-library/new-members/">
+              <A href="https://calegion.org/resource-library/new-members/">
                 New member resources from The American Legion, Department of California
-              </a>
+              </A>
             </li>
           </ul>
         </section>
