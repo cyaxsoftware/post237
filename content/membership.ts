@@ -1,11 +1,17 @@
-// Joining the Post: dues, application and eligibility. Interim source until Supabase (#16).
+// Joining the Post. Interim source until Supabase (#16).
+//
+// New members join online through National, then email the Post to transfer to Post 237.
+// The membership team follows up, the Post votes them in, and the Adjutant files the MDF.
 import type { z } from "zod";
 import type { Membership } from "@/lib/content/schema";
 
 export const membership: z.input<typeof Membership> = {
-  dues: { amount: 45, period: "year" },
-  applicationUrl: "https://forms.gle/ihdGnmg7bYwosnyJA",
-  contactRole: "Post Adjutant",
+  joinUrl: "https://www.legion.org/join",
+  contactRole: "membership team",
+  transfer: {
+    subject: "Transfer request – Post 237",
+    fields: ["Name", "Legion membership number", "Current post (if any)", "City", "Phone", "Email"],
+  },
   eligibility: {
     summary:
       "You are eligible if you served at least one day of active military duty during an eligible period and were honorably discharged, or are serving honorably now.",
@@ -23,8 +29,6 @@ export const membership: z.input<typeof Membership> = {
       "U.S. Merchant Marine (December 7, 1941 to August 15, 1945 only)",
     ],
   },
-  verification:
-    "The Post Adjutant verifies each new member's service with a copy of a DD-214 or other qualifying discharge document. After you apply, the Adjutant will contact you to arrange this.",
   links: [
     { label: "The American Legion membership FAQ", url: "https://www.legion.org/faq" },
     {
@@ -33,8 +37,7 @@ export const membership: z.input<typeof Membership> = {
     },
   ],
   verify: [
-    "Dues: $45 a year, as published on the current site.",
-    "Who owns the Google Form membership application and where submissions go.",
-    "How the Adjutant collects and verifies service documents (in person, secure upload, other).",
+    "Whether veterans can choose Post 237 when joining at legion.org/join, or always land in a headquarters post first.",
+    "Finance Officer: effect on the Post's share of dues for members who join through National, then transfer.",
   ],
 };

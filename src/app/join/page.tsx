@@ -4,60 +4,104 @@ import { ButtonLink } from "@/components/Button";
 import { PageMasthead } from "@/components/PageMasthead";
 import { PanelSection, SideLayout } from "@/components/SideLayout";
 import { getMembership, getSite } from "@/lib/content";
+import { mailtoTemplate } from "@/lib/mailto";
+import styles from "./join.module.css";
 
 export const metadata: Metadata = {
   title: "Join",
   description:
-    "Who can join American Legion Post 237, annual dues, how to apply, and how the Post verifies military service.",
+    "Join The American Legion online, then transfer to Post 237 in Pleasanton. Who can join and what to send the Post.",
 };
 
 const tel = (phone: string) => `tel:+1${phone.replace(/\D/g, "")}`;
 
 export default async function JoinPage() {
   const [m, site] = await Promise.all([getMembership(), getSite()]);
+  const email = site.email;
+  const transferHref = email ? mailtoTemplate(email, m.transfer.subject, m.transfer.fields) : undefined;
+  const records = m.links.find((l) => l.url.includes("archives.gov"));
+  const faq = m.links.find((l) => l.url.includes("legion.org"));
 
   return (
     <>
       <PageMasthead eyebrow="Join" title="Join American Legion Post 237">
         <p>
           Serve with fellow veterans in Pleasanton: support local veterans and families, sponsor youth programs, and
-          keep the Post&apos;s traditions going. Joining takes a short application and annual dues.
+          keep the Post&apos;s traditions going. New to the Legion, or moving from another post? Here&apos;s how.
         </p>
       </PageMasthead>
 
       <SideLayout
-        panelLabel="Apply"
+        panelLabel="Join in two steps"
         panel={
           <>
-            <PanelSection title="Ready to join?">
+            <PanelSection title="1. Join online">
+              <p>Join The American Legion on the National website. You&apos;ll pay dues there and get a membership number.</p>
               <p>
-                Annual dues: <strong>${m.dues.amount}</strong>
-              </p>
-              <p>
-                <ButtonLink href={m.applicationUrl} size="lg">
-                  Apply online
+                <ButtonLink href={m.joinUrl} size="lg">
+                  Join at legion.org
                 </ButtonLink>
               </p>
-              <p>The application opens a Google Form. It does not ask for your discharge papers.</p>
+            </PanelSection>
+            <PanelSection title="2. Transfer to Post 237">
+              <p>Email us your membership number so the {m.contactRole} can bring you into Post 237.</p>
+              {transferHref && (
+                <p>
+                  <ButtonLink href={transferHref} variant="navy">
+                    Email a transfer request
+                  </ButtonLink>
+                </p>
+              )}
             </PanelSection>
             <PanelSection title="Questions?">
-              <p>Contact the {m.contactRole}:</p>
               <p>
                 <a href={tel(site.phone)}>{site.phone}</a>
-                {site.email && (
+                {email && (
                   <>
                     <br />
-                    <a href={`mailto:${site.email}`}>{site.email}</a>
+                    <a href={`mailto:${email}`}>{email}</a>
                   </>
                 )}
-              </p>
-              <p>
-                Or meet us first at <Link href="/visit">Saturday coffee</Link>.
               </p>
             </PanelSection>
           </>
         }
       >
+        <section aria-labelledby="how-title">
+          <h2 id="how-title" className="section-title">
+            How to join
+          </h2>
+          <ol className={styles.steps}>
+            <li>
+              <strong>Join online.</strong> Go to <a href={m.joinUrl}>legion.org/join</a>, confirm your eligibility and
+              pay your dues. You&apos;ll receive a Legion membership number. Already a Legionnaire in another post? Skip
+              this step.
+            </li>
+            <li>
+              <strong>Email us to transfer.</strong> Send an email to{" "}
+              {email ? <a href={transferHref}>{email}</a> : "the Post"} with:
+              <ul className={styles.fields}>
+                {m.transfer.fields.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+              Please don&apos;t send discharge papers or payment by email.
+            </li>
+            <li>
+              <strong>We&apos;ll be in touch.</strong> The {m.contactRole} contacts you, and the Post votes you in at the
+              next general meeting.
+            </li>
+            <li>
+              <strong>Welcome aboard.</strong> Read the <Link href="/join/new-members">New Member Guide</Link> and come
+              to <Link href="/visit">Saturday coffee</Link>.
+            </li>
+          </ol>
+          <p className={styles.inPerson}>
+            Prefer to join in person? Call <a href={tel(site.phone)}>{site.phone}</a> or come to Saturday coffee and
+            we&apos;ll help you.
+          </p>
+        </section>
+
         <section aria-labelledby="eligible-title">
           <h2 id="eligible-title" className="section-title">
             Who can join
@@ -77,47 +121,20 @@ export default async function JoinPage() {
               <li key={b}>{b}</li>
             ))}
           </ul>
-        </section>
-
-        <section aria-labelledby="how-title">
-          <h2 id="how-title" className="section-title">
-            How to join
-          </h2>
-          <ol>
-            <li>Check that you are eligible (above).</li>
-            <li>
-              <a href={m.applicationUrl}>Complete the online application</a>.
-            </li>
-            <li>The {m.contactRole} contacts you to verify your service.</li>
-            <li>Pay your annual dues of ${m.dues.amount}. The {m.contactRole} will explain how.</li>
-          </ol>
-        </section>
-
-        <section aria-labelledby="verify-title">
-          <h2 id="verify-title" className="section-title">
-            How we verify service
-          </h2>
-          <p>{m.verification}</p>
           <p>
-            <strong>Please don&apos;t send discharge papers by email or through the application.</strong> They contain
-            personal information. The {m.contactRole} will tell you how to share them securely.
+            The {m.contactRole} may ask for proof of service.
+            {records && (
+              <>
+                {" "}
+                Need a copy of your DD-214? <a href={records.url}>Request your records from the National Archives</a>.
+              </>
+            )}
           </p>
-          <p>
-            Need a copy of your DD-214? <a href={m.links[1]?.url}>Request your records from the National Archives</a>.
-          </p>
-        </section>
-
-        <section aria-labelledby="new-title">
-          <h2 id="new-title" className="section-title">
-            Already joined?
-          </h2>
-          <p>
-            Welcome aboard. The <Link href="/join/new-members">New Member Guide</Link> covers meetings, coffee, covers
-            and who to ask.
-          </p>
-          <p>
-            More about membership: <a href={m.links[0]?.url}>{m.links[0]?.label}</a>.
-          </p>
+          {faq && (
+            <p>
+              More about membership: <a href={faq.url}>{faq.label}</a>.
+            </p>
+          )}
         </section>
       </SideLayout>
     </>

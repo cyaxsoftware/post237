@@ -185,16 +185,20 @@ export const Site = z.object({
 export type Site = z.infer<typeof Site>;
 
 export const Membership = z.object({
-  dues: z.object({ amount: z.number().positive(), period: z.literal("year") }),
-  applicationUrl: Url,
-  /** Who answers membership questions and verifies service. */
+  /** National's online join page, where new members pay dues and attest eligibility. */
+  joinUrl: Url,
+  /** Who handles transfers and answers membership questions. */
   contactRole: z.string(),
+  /** Transfer requests are emailed to the Post with these details. */
+  transfer: z.object({
+    subject: z.string(),
+    fields: z.array(z.string()).min(1),
+  }),
   eligibility: z.object({
     summary: z.string(),
     periods: z.array(z.object({ from: z.string(), to: z.string() })),
     branches: z.array(z.string()),
   }),
-  verification: z.string(),
   links: z.array(z.object({ label: z.string(), url: Url })).default([]),
   verify: Verify,
 });
