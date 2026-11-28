@@ -111,6 +111,22 @@ describe("event occurrences", () => {
   });
 });
 
+it("can list only the next occurrence of each series, excluding some", () => {
+  const coffee = series({ slug: "coffee" });
+  const meeting = series({
+    slug: "meeting",
+    schedule: { type: "monthly", nth: 2, weekday: "wednesday", from: "2026-01-01", start: "19:00" },
+  });
+  const now = pst("2026-11-28T12:00");
+  expect(upcomingOccurrences([coffee, meeting], { now, distinct: true }).map((o) => o.slug)).toEqual([
+    "coffee",
+    "meeting",
+  ]);
+  expect(upcomingOccurrences([coffee, meeting], { now, distinct: true, exclude: ["coffee"] }).map((o) => o.date)).toEqual([
+    "2026-12-09",
+  ]);
+});
+
 describe("program status", () => {
   const scholarship = Program.parse({
     slug: "scholarship",

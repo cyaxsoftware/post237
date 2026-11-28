@@ -92,6 +92,10 @@ export type UpcomingOptions = {
   horizonDays?: number;
   audience?: Audience;
   slug?: string;
+  /** Series slugs to leave out, e.g. one featured elsewhere on the page. */
+  exclude?: string[];
+  /** Only the next occurrence of each series. */
+  distinct?: boolean;
 };
 
 /** Upcoming occurrences across series, soonest first. Cancelled occurrences stay listed and labeled. */
@@ -99,10 +103,16 @@ export function upcomingOccurrences(all: EventSeries[], opts: UpcomingOptions): 
   const today = localNow(opts.now).date;
   const to = addDays(today, opts.horizonDays ?? 120);
   const list = all
-    .filter((s) => (!opts.audience || s.audience === opts.audience) && (!opts.slug || s.slug === opts.slug))
+    .filter(
+      (s) =>
+        (!opts.audience || s.audience === opts.audience) &&
+        (!opts.slug || s.slug === opts.slug) &&
+        !opts.exclude?.includes(s.slug),
+    )
     .flatMap((s) => expandSeries(s, today, to))
     .filter((o) => !isOver(o, opts.now))
-    .sort(byTime);
+    .sort(byTime)
+    .filter((o, i, all) => !opts.distinct || all.findIndex((x) => x.slug === o.slug) === i);
   return opts.limit ? list.slice(0, opts.limit) : list;
 }
 
