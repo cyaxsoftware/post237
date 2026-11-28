@@ -75,6 +75,15 @@ export const images = {
       1000
     ]
   },
+  "feature-donate": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
   "feature-flag-retirement": {
     "width": 1536,
     "height": 1024,
@@ -85,6 +94,15 @@ export const images = {
     ]
   },
   "feature-honor-guard": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "feature-impact": {
     "width": 1536,
     "height": 1024,
     "widths": [

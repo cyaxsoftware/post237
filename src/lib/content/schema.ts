@@ -265,3 +265,33 @@ export const About = z.object({
   verify: Verify,
 });
 export type About = z.infer<typeof About>;
+
+export const Giving = z.object({
+  /** False until the Finance Officer approves recipients and wording; the pages then show a pending notice. */
+  approved: z.boolean(),
+  intro: z.string().min(1),
+  online: z.array(
+    z.object({ name: z.string(), description: z.string(), url: Url, label: z.string(), handle: z.string().optional() }),
+  ),
+  mail: z.object({
+    payableTo: z.string(),
+    lines: z.array(z.string()).min(2),
+  }),
+  uses: z.array(z.string()).min(1),
+  /** Shown only when the Post confirms the arrangement is active. */
+  vehicle: z.object({
+    enabled: z.boolean(),
+    provider: z.string(),
+    phone: z.string(),
+    url: Url,
+    instructions: z.string(),
+  }),
+  impact: z.object({
+    intro: z.string(),
+    partners: z
+      .array(z.object({ name: z.string(), about: z.string(), postRole: z.string(), url: Url }))
+      .min(1),
+  }),
+  verify: Verify,
+});
+export type Giving = z.infer<typeof Giving>;
