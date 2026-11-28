@@ -11,6 +11,19 @@
   border-top: 3px solid var(--color-brass);
 }
 
+.media {
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+.image {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 3px rgb(16 27 41 / 0.18);
+}
+
 .title {
   margin: 0 0 0.625rem;
   font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);

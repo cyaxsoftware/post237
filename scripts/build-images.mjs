@@ -1,7 +1,7 @@
 // Generates AVIF and WebP delivery derivatives from the PNG masters in assets/.
 // Run `npm run images` after changing a master; commit the output (public/images and
 // src/lib/images.generated.ts) so builds do not need image tooling.
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readdir, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
 const OUT = "public/images";
@@ -22,6 +22,16 @@ const images = [
   { name: "veteran-statue", master: "veteran-statue.png", widths: [480, 800, 1200, 1600] },
 ];
 
+// Program images by convention: assets/program-<slug>.png, cropped to 3:2 around the centre.
+for (const file of (await readdir("assets")).filter((f) => /^program-[a-z0-9-]+\.png$/.test(f)).sort()) {
+  images.push({
+    name: file.replace(/\.png$/, ""),
+    master: file,
+    crop: { centerX: 0.5, aspect: 3 / 2 },
+    widths: [480, 800, 1200],
+  });
+}
+
 await mkdir(OUT, { recursive: true });
 const manifest = {};
 
@@ -30,10 +40,14 @@ for (const img of images) {
   const meta = await pipeline.metadata();
   let { width, height } = meta;
   if (img.crop) {
-    const cropW = Math.round(height * img.crop.aspect);
+    // Largest region of the crop's aspect ratio, centred on centerX (and vertically centred).
+    const cropW = Math.min(width, Math.round(height * img.crop.aspect));
+    const cropH = Math.min(height, Math.round(cropW / img.crop.aspect));
     const left = Math.min(Math.max(0, Math.round(width * img.crop.centerX - cropW / 2)), width - cropW);
-    pipeline = pipeline.extract({ left, top: 0, width: cropW, height });
+    const top = Math.round((height - cropH) / 2);
+    pipeline = pipeline.extract({ left, top, width: cropW, height: cropH });
     width = cropW;
+    height = cropH;
   }
   const buffer = await pipeline.toBuffer();
   const widths = img.widths.filter((w) => w <= width);

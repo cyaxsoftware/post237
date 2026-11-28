@@ -145,6 +145,8 @@ export const Program = z.object({
   nextStep: z.object({ label: z.string(), url: z.string() }).optional(),
   owner: z.string().min(1),
   contact: Contact.optional(),
+  /** Alt text for the program image (assets/program-<slug>.png). Empty string if decorative. */
+  imageAlt: z.string().default(""),
   /** Page body: headed sections of plain paragraphs. */
   sections: z.array(z.object({ heading: z.string(), body: z.array(z.string().min(1)).min(1) })).default([]),
   links: z.array(z.object({ label: z.string(), url: Url })).default([]),

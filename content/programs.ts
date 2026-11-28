@@ -10,6 +10,7 @@ import type { Program } from "@/lib/content/schema";
 export const programs: z.input<typeof Program>[] = [
   {
     slug: "amateur-radio",
+    imageAlt: "A veteran at a home amateur radio station with a transceiver, desk microphone and logbook.",
     name: "Amateur Radio Club (W6TAL)",
     summary:
       "The Post 237 Amateur Radio Club meets weekly at the hall and runs a weekly on-air Veterans Net on the W6CX repeater.",
@@ -45,6 +46,7 @@ export const programs: z.input<typeof Program>[] = [
   },
   {
     slug: "scholarship",
+    imageAlt: "A high school student and a parent working on a college application on a laptop at the kitchen table.",
     name: "Scholarship",
     summary:
       "Up to $500 toward college application fees and SAT or ACT costs for children of veterans who are applying to college.",
@@ -87,6 +89,7 @@ export const programs: z.input<typeof Program>[] = [
   },
   {
     slug: "oratorical",
+    imageAlt: "A high school student giving a speech at a wooden podium.",
     name: "Oratorical Contest",
     summary:
       "High school students compete in The American Legion's constitutional speech contest, starting with the Post 237 local round.",
@@ -122,6 +125,7 @@ export const programs: z.input<typeof Program>[] = [
   },
   {
     slug: "boys-girls-state",
+    imageAlt: "High school students in a mock legislative session, one standing to speak.",
     name: "Boys & Girls State",
     summary:
       "A week-long summer program in government and leadership at Sacramento State for high school juniors.",

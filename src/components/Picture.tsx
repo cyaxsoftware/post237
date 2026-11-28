@@ -1,6 +1,11 @@
 import { images } from "@/lib/images.generated";
 
-type ImageName = keyof typeof images;
+export type ImageName = keyof typeof images;
+
+/** The image name if its derivatives have been generated, otherwise undefined. */
+export function findImage(name: string): ImageName | undefined {
+  return Object.hasOwn(images, name) ? (name as ImageName) : undefined;
+}
 
 const srcset = (name: ImageName, ext: "avif" | "webp") =>
   images[name].widths.map((w) => `/images/${name}-${w}.${ext} ${w}w`).join(", ");

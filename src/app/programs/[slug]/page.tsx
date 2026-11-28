@@ -6,10 +6,12 @@ import { A } from "@/components/A";
 import { ButtonLink } from "@/components/Button";
 import { EventList } from "@/components/EventList";
 import { PageMasthead } from "@/components/PageMasthead";
+import { findImage, Picture } from "@/components/Picture";
 import { ProgramStatus } from "@/components/ProgramStatus";
 import { PanelSection, SideLayout } from "@/components/SideLayout";
 import { getEventSeries, getProgram, getPrograms, getSite, getUpcomingOccurrences } from "@/lib/content";
 import { mailtoTemplate } from "@/lib/mailto";
+import styles from "./program.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -35,6 +37,7 @@ export default async function ProgramPage({ params }: Props) {
   const [site, series] = await Promise.all([getSite(), getEventSeries()]);
   const related = series.filter((s) => s.program === slug).map((s) => s.slug);
   const upcoming = (await Promise.all(related.map((s) => getUpcomingOccurrences({ slug: s, limit: 1 })))).flat();
+  const image = findImage(`program-${slug}`);
   const closed = program.effectiveStatus === "closed" || program.effectiveStatus === "awaiting-dates";
   const askHref = site.email
     ? mailtoTemplate(site.email, `${program.name} question`, ["Name", "Phone", "Question"])
@@ -97,6 +100,15 @@ export default async function ProgramPage({ params }: Props) {
           </>
         }
       >
+        {image && (
+          <Picture
+            name={image}
+            alt={program.imageAlt}
+            sizes="(min-width: 64rem) 46rem, 100vw"
+            priority
+            className={styles.feature}
+          />
+        )}
         <p>
           <strong>Who it&apos;s for:</strong> {program.audience}
         </p>
