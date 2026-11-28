@@ -3,6 +3,7 @@ import { events as realEvents } from "@content/events";
 import { officers as realOfficers } from "@content/officers";
 import { programs as realPrograms } from "@content/programs";
 import { membership as realMembership } from "@content/membership";
+import { services as realServices } from "@content/services";
 import { site as realSite } from "@content/site";
 import { localNow, monthlyDates, nthWeekdayOfMonth, weekdayOf } from "./dates";
 import { expandSeries, pastEvents, upcomingOccurrences } from "./events";
@@ -160,6 +161,7 @@ describe("content files", () => {
     officers: realOfficers,
     site: realSite,
     membership: realMembership,
+    services: realServices,
   };
 
   it("are valid", () => {

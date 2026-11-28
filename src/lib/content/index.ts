@@ -8,10 +8,11 @@ import { events as eventData } from "@content/events";
 import { membership as membershipData } from "@content/membership";
 import { officers as officerData } from "@content/officers";
 import { programs as programData } from "@content/programs";
+import { services as servicesData } from "@content/services";
 import { site as siteData } from "@content/site";
 import { pastEvents, upcomingOccurrences, type Occurrence, type UpcomingOptions } from "./events";
 import { programView, type ProgramView } from "./programs";
-import { EventSeries, Membership, Officers, Program, Site } from "./schema";
+import { EventSeries, Membership, Officers, Program, Services, Site } from "./schema";
 
 export class ContentError extends Error {
   constructor(source: string, issues: string[]) {
@@ -31,6 +32,7 @@ export function parseContent(raw: {
   officers: unknown;
   site: unknown;
   membership: unknown;
+  services: unknown;
 }) {
   const problems: { source: string; issues: string[] }[] = [];
   const at = (path: PropertyKey[]) => path.map(String).join(".") || "(record)";
@@ -53,6 +55,8 @@ export function parseContent(raw: {
   const membership = Membership.safeParse(raw.membership);
   if (!membership.success)
     problems.push({ source: "content/membership.ts", issues: describe(membership.error, at) });
+  const services = Services.safeParse(raw.services);
+  if (!services.success) problems.push({ source: "content/services.ts", issues: describe(services.error, at) });
 
   const duplicates = (slugs: string[]) => slugs.filter((s, i) => slugs.indexOf(s) !== i);
   for (const s of duplicates(events.map((e) => e.slug)))
@@ -70,7 +74,9 @@ export function parseContent(raw: {
       problems.flatMap((p) => p.issues.map((i) => `${p.source}: ${i}`)),
     );
   }
-  return { events, programs, officers: officers.data!, site: site.data!, membership: membership.data! };
+  return { events, programs, officers: officers.data!, site: site.data!, membership: membership.data!,
+    services: services.data!,
+  };
 }
 
 let cache: ReturnType<typeof parseContent> | undefined;
@@ -81,10 +87,11 @@ const content = () =>
     officers: officerData,
     site: siteData,
     membership: membershipData,
+    services: servicesData,
   }));
 
 export type { Occurrence, ProgramView };
-export type { EventSeries, Membership, Officers, Program, Site } from "./schema";
+export type { EventSeries, Membership, Officers, Program, Resource, Services, Site } from "./schema";
 
 export async function getSite(): Promise<Site> {
   return content().site;
@@ -120,6 +127,10 @@ export async function getMembership(): Promise<Membership> {
   return content().membership;
 }
 
+export async function getServices(): Promise<Services> {
+  return content().services;
+}
+
 export async function getOfficers(): Promise<Officers> {
   return content().officers;
 }
@@ -131,6 +142,7 @@ export async function getVerificationItems(): Promise<{ record: string; items: s
     { record: "Site and contact details", items: c.site.verify },
     { record: "Membership", items: c.membership.verify },
     { record: "Officers", items: c.officers.verify },
+    { record: "Get Help and services", items: c.services.verify },
     ...c.events.map((e) => ({ record: `Event: ${e.title}`, items: e.verify })),
     ...c.programs.map((p) => ({ record: `Program: ${p.name}`, items: p.verify })),
   ].filter((r) => r.items.length > 0);

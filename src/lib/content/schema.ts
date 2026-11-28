@@ -207,3 +207,39 @@ export const Membership = z.object({
   verify: Verify,
 });
 export type Membership = z.infer<typeof Membership>;
+
+const Resource = z.object({
+  name: z.string().min(1),
+  description: z.string().min(1),
+  phone: z.string().optional(),
+  /** Free-form dialing instruction shown instead of a plain number, e.g. "Dial 988, then press 1". */
+  phoneLabel: z.string().optional(),
+  sms: z.string().optional(),
+  url: Url.optional(),
+  urlLabel: z.string().optional(),
+});
+export type Resource = z.infer<typeof Resource>;
+
+export const Services = z.object({
+  crisis: z.array(Resource).min(1),
+  claims: z.array(Resource).min(1),
+  community: z.array(Resource).default([]),
+  postRole: z.string().min(1),
+  honorGuard: z.object({
+    familyFirstStep: z.string(),
+    branches: z.array(z.object({ branch: z.string(), phone: z.string() })),
+    postSupport: z.string(),
+    whatToPrepare: z.array(z.string()).min(1),
+    burialFlag: z.object({ form: Resource, whereToTakeIt: z.array(z.string()).min(1) }),
+    resources: z.array(Resource).default([]),
+  }),
+  flagRetirement: z.object({
+    intro: z.string(),
+    dropBoxes: z
+      .array(z.object({ name: z.string(), location: z.string(), mapUrl: Url }))
+      .min(1),
+    howRetired: z.string(),
+  }),
+  verify: Verify,
+});
+export type Services = z.infer<typeof Services>;

@@ -30,7 +30,9 @@
   font-size: 1.25rem;
 }
 
-.body :global(.section-title):first-child {
+/* Only the first heading on the page sits flush with the top of the column. */
+.body > :global(.section-title):first-child,
+.body > :first-child > :global(.section-title):first-child {
   margin-top: 0;
 }
 
