@@ -1,0 +1,33 @@
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: var(--measure);
+}
+
+.item {
+  padding: var(--space-3) 0;
+  border-top: 1px solid rgb(16 27 41 / 0.45);
+}
+
+.date {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.title {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1.375rem;
+}
+
+.summary {
+  margin: 0;
+}
+
+.links {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-ui);
+}

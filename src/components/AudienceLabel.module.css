@@ -1,0 +1,15 @@
+.label {
+  display: inline-block;
+  padding: 0.0625rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.label[data-audience="members"] {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--color-light-text);
+}

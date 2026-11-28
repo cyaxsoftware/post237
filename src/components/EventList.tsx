@@ -6,7 +6,14 @@ import styles from "./EventList.module.css";
 const STATUS_LABEL = { cancelled: "Cancelled", rescheduled: "Rescheduled" } as const;
 
 /** Ruled list of event occurrences, shared by the homepage, Visit and Events. */
-export function EventList({ occurrences, empty }: { occurrences: Occurrence[]; empty: React.ReactNode }) {
+type Props = {
+  occurrences: Occurrence[];
+  empty: React.ReactNode;
+  /** Link each row to its event page. Off on the event page itself. */
+  linked?: boolean;
+};
+
+export function EventList({ occurrences, empty, linked = true }: Props) {
   if (occurrences.length === 0) return <p className={styles.empty}>{empty}</p>;
 
   return (
@@ -15,7 +22,7 @@ export function EventList({ occurrences, empty }: { occurrences: Occurrence[]; e
         const time = formatTimeRange(o.start, o.end);
         return (
           <li key={`${o.slug}-${o.originalDate}`} className={styles.item} data-status={o.status}>
-            <Link href={`/events/${o.slug}`} className={styles.link}>
+            <Row href={linked ? `/events/${o.slug}` : undefined}>
               <span className={styles.title}>{o.title}</span>
               <span className={styles.meta}>
                 <time dateTime={o.start ? `${o.date}T${o.start}` : o.date}>
@@ -27,13 +34,25 @@ export function EventList({ occurrences, empty }: { occurrences: Occurrence[]; e
                 </span>
                 {o.status !== "scheduled" && <span className={styles.status}>{STATUS_LABEL[o.status]}</span>}
               </span>
-              <span className={styles.chevron} aria-hidden="true">
-                ›
-              </span>
-            </Link>
+              {linked && (
+                <span className={styles.chevron} aria-hidden="true">
+                  ›
+                </span>
+              )}
+            </Row>
           </li>
         );
       })}
     </ul>
+  );
+}
+
+function Row({ href, children }: { href?: string; children: React.ReactNode }) {
+  return href ? (
+    <Link href={href} className={styles.link}>
+      {children}
+    </Link>
+  ) : (
+    <div className={styles.link}>{children}</div>
   );
 }

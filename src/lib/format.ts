@@ -29,3 +29,26 @@ export function formatTimeRange(start?: string, end?: string): string {
   const sameHalf = s.endsWith(e.slice(-4)) && !["noon"].includes(s) && !["noon"].includes(e);
   return sameHalf ? `${s.slice(0, -5)}–${e}` : `${s}–${e}`;
 }
+
+const ORDINAL: Record<number, string> = { 1: "First", 2: "Second", 3: "Third", 4: "Fourth", [-1]: "Last" };
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+
+type ScheduleLike =
+  | { type: "once"; date: string; start?: string; end?: string }
+  | { type: "weekly"; weekday: string; start?: string; end?: string }
+  | { type: "monthly"; nth: number; weekday: string; start?: string; end?: string };
+
+/** "Every Saturday, 7–9 a.m.", "Second Wednesday of every month, 7 p.m.", "Saturday, September 19, 2026, 5 p.m." */
+export function describeSchedule(s: ScheduleLike): string {
+  const when =
+    s.type === "once"
+      ? formatDateLong(s.date)
+      : s.type === "weekly"
+        ? `Every ${cap(s.weekday)}`
+        : `${ORDINAL[s.nth]} ${cap(s.weekday)} of every month`;
+  const time = formatTimeRange(s.start, s.end);
+  return time ? `${when}, ${time}` : when;
+}
+
+/** "December 2026" */
+export const formatMonth = (date: string) => dateFmt({ month: "long", year: "numeric" }).format(asUtc(date));

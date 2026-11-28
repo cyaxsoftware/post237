@@ -1,0 +1,69 @@
+.regular {
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card {
+  padding: var(--space-2) 0 var(--space-3);
+  border-top: 3px solid var(--color-brass);
+}
+
+.cardTitle {
+  margin: 0 0 0.375rem;
+  font-size: 1.25rem;
+}
+
+.when {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 600;
+}
+
+.where {
+  margin: 0.25rem 0 0.625rem;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  color: var(--color-muted);
+}
+
+.note {
+  max-width: var(--measure);
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  color: var(--color-muted);
+}
+
+.month + .month {
+  margin-top: var(--space-4);
+}
+
+.monthTitle {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.archive {
+  margin: var(--space-4) 0 0;
+}
+
+@media (min-width: 40rem) {
+  .regular {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: var(--space-4);
+  }
+}
+
+@media (min-width: 64rem) {
+  .regular {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
