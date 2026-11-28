@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { events as realEvents } from "@content/events";
 import { officers as realOfficers } from "@content/officers";
 import { programs as realPrograms } from "@content/programs";
+import { membership as realMembership } from "@content/membership";
 import { site as realSite } from "@content/site";
 import { localNow, monthlyDates, nthWeekdayOfMonth, weekdayOf } from "./dates";
 import { expandSeries, pastEvents, upcomingOccurrences } from "./events";
@@ -153,7 +154,13 @@ describe("program status", () => {
 });
 
 describe("content files", () => {
-  const raw = { events: realEvents, programs: realPrograms, officers: realOfficers, site: realSite };
+  const raw = {
+    events: realEvents,
+    programs: realPrograms,
+    officers: realOfficers,
+    site: realSite,
+    membership: realMembership,
+  };
 
   it("are valid", () => {
     expect(() => parseContent(raw)).not.toThrow();

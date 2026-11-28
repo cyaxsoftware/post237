@@ -183,3 +183,19 @@ export const Site = z.object({
   verify: Verify,
 });
 export type Site = z.infer<typeof Site>;
+
+export const Membership = z.object({
+  dues: z.object({ amount: z.number().positive(), period: z.literal("year") }),
+  applicationUrl: Url,
+  /** Who answers membership questions and verifies service. */
+  contactRole: z.string(),
+  eligibility: z.object({
+    summary: z.string(),
+    periods: z.array(z.object({ from: z.string(), to: z.string() })),
+    branches: z.array(z.string()),
+  }),
+  verification: z.string(),
+  links: z.array(z.object({ label: z.string(), url: Url })).default([]),
+  verify: Verify,
+});
+export type Membership = z.infer<typeof Membership>;
