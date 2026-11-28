@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { describeSchedule, formatDateLong, formatDateShort, formatMonth, formatTime, formatTimeRange } from "./format";
+import { describeSchedule, formatDate, formatDateLong, formatDateShort, formatMonth, formatTime, formatTimeRange } from "./format";
 
 describe("format", () => {
   it("formats dates from the calendar date, not the machine time zone", () => {
     expect(formatDateLong("2026-12-05")).toBe("Saturday, December 5, 2026");
     expect(formatDateShort("2026-12-09")).toBe("Wed, Dec 9");
+    expect(formatDate("2016-11-12")).toBe("November 12, 2016");
   });
 
   it("formats times and ranges", () => {

@@ -4,6 +4,7 @@
  * keeps its signature. Functions are async for that reason.
  */
 import { z } from "zod";
+import { about as aboutData } from "@content/about";
 import { events as eventData } from "@content/events";
 import { membership as membershipData } from "@content/membership";
 import { officers as officerData } from "@content/officers";
@@ -12,7 +13,7 @@ import { services as servicesData } from "@content/services";
 import { site as siteData } from "@content/site";
 import { pastEvents, upcomingOccurrences, type Occurrence, type UpcomingOptions } from "./events";
 import { programView, type ProgramView } from "./programs";
-import { EventSeries, Membership, Officers, Program, Services, Site } from "./schema";
+import { About, EventSeries, Membership, Officers, Program, Services, Site } from "./schema";
 
 export class ContentError extends Error {
   constructor(source: string, issues: string[]) {
@@ -33,6 +34,7 @@ export function parseContent(raw: {
   site: unknown;
   membership: unknown;
   services: unknown;
+  about: unknown;
 }) {
   const problems: { source: string; issues: string[] }[] = [];
   const at = (path: PropertyKey[]) => path.map(String).join(".") || "(record)";
@@ -57,6 +59,8 @@ export function parseContent(raw: {
     problems.push({ source: "content/membership.ts", issues: describe(membership.error, at) });
   const services = Services.safeParse(raw.services);
   if (!services.success) problems.push({ source: "content/services.ts", issues: describe(services.error, at) });
+  const about = About.safeParse(raw.about);
+  if (!about.success) problems.push({ source: "content/about.ts", issues: describe(about.error, at) });
 
   const duplicates = (slugs: string[]) => slugs.filter((s, i) => slugs.indexOf(s) !== i);
   for (const s of duplicates(events.map((e) => e.slug)))
@@ -76,6 +80,7 @@ export function parseContent(raw: {
   }
   return { events, programs, officers: officers.data!, site: site.data!, membership: membership.data!,
     services: services.data!,
+    about: about.data!,
   };
 }
 
@@ -88,10 +93,11 @@ const content = () =>
     site: siteData,
     membership: membershipData,
     services: servicesData,
+    about: aboutData,
   }));
 
 export type { Occurrence, ProgramView };
-export type { EventSeries, Membership, Officers, Program, Resource, Services, Site } from "./schema";
+export type { About, EventSeries, Membership, Officers, Program, Resource, Services, Site } from "./schema";
 
 export async function getSite(): Promise<Site> {
   return content().site;
@@ -131,6 +137,10 @@ export async function getServices(): Promise<Services> {
   return content().services;
 }
 
+export async function getAbout(): Promise<About> {
+  return content().about;
+}
+
 export async function getOfficers(): Promise<Officers> {
   return content().officers;
 }
@@ -143,6 +153,7 @@ export async function getVerificationItems(): Promise<{ record: string; items: s
     { record: "Membership", items: c.membership.verify },
     { record: "Officers", items: c.officers.verify },
     { record: "Get Help and services", items: c.services.verify },
+    { record: "About, history and memorial", items: c.about.verify },
     ...c.events.map((e) => ({ record: `Event: ${e.title}`, items: e.verify })),
     ...c.programs.map((p) => ({ record: `Program: ${p.name}`, items: p.verify })),
   ].filter((r) => r.items.length > 0);

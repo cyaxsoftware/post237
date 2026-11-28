@@ -65,6 +65,24 @@ export const images = {
       1200
     ]
   },
+  "feature-memorial": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "feature-officers": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
   "feature-va-claims": {
     "width": 1536,
     "height": 1024,

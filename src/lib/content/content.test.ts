@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { about as realAbout } from "@content/about";
 import { events as realEvents } from "@content/events";
 import { officers as realOfficers } from "@content/officers";
 import { programs as realPrograms } from "@content/programs";
@@ -162,6 +163,7 @@ describe("content files", () => {
     site: realSite,
     membership: realMembership,
     services: realServices,
+    about: realAbout,
   };
 
   it("are valid", () => {

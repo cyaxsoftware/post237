@@ -243,3 +243,20 @@ export const Services = z.object({
   verify: Verify,
 });
 export type Services = z.infer<typeof Services>;
+
+const Section = z.object({ heading: z.string().min(1), body: z.array(z.string().min(1)).min(1) });
+
+export const About = z.object({
+  intro: z.string().min(1),
+  pillars: z.array(z.object({ name: z.string(), text: z.string() })).length(4),
+  history: z.array(Section).min(1),
+  memorial: z.object({
+    intro: z.string(),
+    dedicated: LocalDate,
+    location: z.object({ name: z.string(), address: z.string(), mapUrl: Url }),
+    visit: z.string(),
+    gallery: z.object({ label: z.string(), url: Url }).optional(),
+  }),
+  verify: Verify,
+});
+export type About = z.infer<typeof About>;

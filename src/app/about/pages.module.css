@@ -1,0 +1,63 @@
+.feature {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 3px rgb(16 27 41 / 0.18);
+}
+
+.wide {
+  aspect-ratio: 3 / 1;
+  object-position: 68% 50%;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-ui);
+}
+.table caption {
+  text-align: left;
+  color: var(--color-muted);
+  padding-bottom: 0.5rem;
+}
+.table th,
+.table td {
+  padding: 0.625rem 0.5rem;
+  border-bottom: 1px solid rgb(16 27 41 / 0.25);
+  text-align: left;
+}
+.table thead th {
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.table tbody th {
+  font-weight: 600;
+}
+
+.columns {
+  columns: 2 14rem;
+  column-gap: var(--space-4);
+}
+
+.note {
+  font-family: var(--font-ui);
+  color: var(--color-muted);
+}
+
+.facts {
+  margin: 0;
+}
+.facts dt {
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.facts dd {
+  margin: 0.25rem 0 var(--space-2);
+}

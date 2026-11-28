@@ -7,6 +7,10 @@ const asUtc = (date: string) => new Date(`${date}T00:00:00Z`);
 export const formatDateLong = (date: string) =>
   dateFmt({ weekday: "long", month: "long", day: "numeric", year: "numeric" }).format(asUtc(date));
 
+/** "December 5, 2026" */
+export const formatDate = (date: string) =>
+  dateFmt({ month: "long", day: "numeric", year: "numeric" }).format(asUtc(date));
+
 /** "Sat, Dec 5" */
 export const formatDateShort = (date: string) =>
   dateFmt({ weekday: "short", month: "short", day: "numeric" }).format(asUtc(date));
