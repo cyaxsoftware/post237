@@ -6,6 +6,7 @@ import { connection } from "next/server";
 import { AudienceLabel } from "@/components/AudienceLabel";
 import { EventList } from "@/components/EventList";
 import { PageMasthead } from "@/components/PageMasthead";
+import { findImage, Picture } from "@/components/Picture";
 import { getEvent, getEventSeries, getProgram, getSite, getUpcomingOccurrences } from "@/lib/content";
 import { describeSchedule } from "@/lib/format";
 import styles from "../events.module.css";
@@ -38,6 +39,7 @@ export default async function EventPage({ params }: Props) {
   const recurring = event.schedule.type !== "once";
   const over = next.length === 0;
   const contactPhone = event.contact?.phone ?? site.phone;
+  const image = event.image ? findImage(event.image) : undefined;
 
   return (
     <>
@@ -111,6 +113,15 @@ export default async function EventPage({ params }: Props) {
           )}
         </aside>
         <div className="prose">
+          {image && (
+            <Picture
+              name={image}
+              alt={event.imageAlt}
+              sizes="(min-width: 64rem) 46rem, 100vw"
+              priority
+              className={detail.feature}
+            />
+          )}
           {event.status === "cancelled" && (
             <p className={detail.alert} role="status">
               This {recurring ? "series" : "event"} has been cancelled.

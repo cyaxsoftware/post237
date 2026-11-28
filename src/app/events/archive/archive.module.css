@@ -13,6 +13,7 @@
 }
 
 .item {
+  display: flow-root;
   padding: var(--space-3) 0;
   border-top: 1px solid rgb(16 27 41 / 0.45);
 }
@@ -37,4 +38,19 @@
 .links {
   margin: 0.5rem 0 0;
   font-family: var(--font-ui);
+}
+
+.media {
+  float: left;
+  width: max(32%, 8rem);
+  margin: 0.375rem var(--space-3) var(--space-1) 0;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 1px 3px rgb(16 27 41 / 0.18);
 }

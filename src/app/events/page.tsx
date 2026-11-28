@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { AudienceLabel } from "@/components/AudienceLabel";
 import { EventList } from "@/components/EventList";
 import { PageMasthead } from "@/components/PageMasthead";
+import { findImage, Picture } from "@/components/Picture";
 import { getEventSeries, getSite, getUpcomingOccurrences, type Occurrence } from "@/lib/content";
 import { describeSchedule, formatMonth } from "@/lib/format";
 import styles from "./events.module.css";
@@ -42,8 +43,15 @@ export default async function EventsPage() {
             Regular schedule
           </h2>
           <ul role="list" className={styles.regular}>
-            {regular.map((s) => (
+            {regular.map((s) => {
+              const image = s.image ? findImage(s.image) : undefined;
+              return (
               <li key={s.slug} className={styles.card}>
+                {image && (
+                  <Link href={`/events/${s.slug}`} tabIndex={-1} aria-hidden="true" className={styles.media}>
+                    <Picture name={image} alt="" sizes="10rem" className={styles.image} />
+                  </Link>
+                )}
                 <h3 className={styles.cardTitle}>
                   <Link href={`/events/${s.slug}`}>{s.title}</Link>
                 </h3>
@@ -54,7 +62,8 @@ export default async function EventsPage() {
                 </p>
                 <AudienceLabel audience={s.audience} />
               </li>
-            ))}
+              );
+            })}
           </ul>
         </section>
 

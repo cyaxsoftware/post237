@@ -104,6 +104,10 @@ export const EventSeries = z
     /** Show on the past-events archive once over. One-time events are archived by default. */
     archive: z.boolean().optional(),
     recap: z.string().optional(),
+    /** Name of a generated image (see scripts/build-images.mjs), e.g. "saturday-coffee". */
+    image: z.string().optional(),
+    /** Alt text for the image; empty string if decorative. */
+    imageAlt: z.string().default(""),
     links: z.array(z.object({ label: z.string(), url: Url })).default([]),
     verify: Verify,
   })

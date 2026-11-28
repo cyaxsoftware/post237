@@ -93,6 +93,24 @@ export const images = {
       1200
     ]
   },
+  "feature-fundraiser": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "feature-general-meeting": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
   "feature-honor-guard": {
     "width": 1536,
     "height": 1024,
@@ -120,7 +138,25 @@ export const images = {
       1200
     ]
   },
+  "feature-parade": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
   "feature-va-claims": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "feature-veterans-net": {
     "width": 1536,
     "height": 1024,
     "widths": [

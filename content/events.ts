@@ -19,6 +19,8 @@ const hall = {
 export const events: z.input<typeof EventSeries>[] = [
   {
     slug: "saturday-coffee",
+    image: "saturday-coffee",
+    imageAlt: "A cup of coffee on a wooden table in warm morning light.",
     title: "Saturday Coffee",
     summary: "Coffee, doughnuts and camaraderie every Saturday morning. All veterans are welcome.",
     description:
@@ -34,6 +36,8 @@ export const events: z.input<typeof EventSeries>[] = [
   },
   {
     slug: "executive-committee",
+    image: "feature-officers",
+    imageAlt: "A lectern with a gavel and a U.S. flag in a formal meeting room.",
     title: "Post Executive Committee Meeting",
     summary: "Monthly meeting of the Post's executive committee.",
     kind: "meeting",
@@ -44,6 +48,8 @@ export const events: z.input<typeof EventSeries>[] = [
   },
   {
     slug: "general-meeting",
+    image: "feature-general-meeting",
+    imageAlt: "Members seated in a meeting hall facing a lectern and a U.S. flag.",
     title: "Post General Meeting",
     summary: "Monthly business meeting where members vote on Post matters. Social hour before.",
     description:
@@ -59,6 +65,8 @@ export const events: z.input<typeof EventSeries>[] = [
   },
   {
     slug: "amateur-radio-meetup",
+    image: "program-amateur-radio",
+    imageAlt: "A veteran at a home amateur radio station with a transceiver, desk microphone and logbook.",
     title: "Amateur Radio Club Meetup (W6TAL)",
     summary: "Weekly in-person meetup of the Post 237 Amateur Radio Club. All amateur radio operators are welcome to come and learn.",
     kind: "program",
@@ -75,6 +83,8 @@ export const events: z.input<typeof EventSeries>[] = [
   },
   {
     slug: "veterans-net",
+    image: "feature-veterans-net",
+    imageAlt: "A veteran holding a hand microphone beside an amateur radio transceiver.",
     title: "Weekly Veterans Net",
     summary: "On-air net hosted by the Post 237 Amateur Radio Club on the W6CX repeater (Mount Diablo).",
     description:
@@ -88,6 +98,8 @@ export const events: z.input<typeof EventSeries>[] = [
   },
   {
     slug: "beer-brats-bingo-2026",
+    image: "feature-fundraiser",
+    imageAlt: "A community fundraiser evening with long tables, string lights, sausages and beer.",
     title: "Beer, Brats & Bingo",
     summary: "Community fundraiser night. Doors opened at 5 p.m.",
     kind: "fundraiser",
@@ -98,6 +110,8 @@ export const events: z.input<typeof EventSeries>[] = [
   },
   {
     slug: "veterans-day-parade-2026",
+    image: "feature-parade",
+    imageAlt: "People with small U.S. flags lining Main Street for a parade.",
     title: "Tri-Valley Veterans Day Parade",
     summary: "Post 237 joined the Tri-Valley Veterans Day Parade on Main Street.",
     kind: "community",
@@ -111,6 +125,8 @@ export const events: z.input<typeof EventSeries>[] = [
   },
   {
     slug: "oratorical-contest-2026",
+    image: "program-oratorical",
+    imageAlt: "A high school student giving a speech at a wooden podium.",
     title: "Post 237 Oratorical Contest",
     summary: "Local round of The American Legion's high school Oratorical Contest.",
     kind: "program",
