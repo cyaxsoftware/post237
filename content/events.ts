@@ -65,8 +65,8 @@ export const events: z.input<typeof EventSeries>[] = [
   },
   {
     slug: "amateur-radio-meetup",
-    image: "program-amateur-radio",
-    imageAlt: "A veteran at a home amateur radio station with a transceiver, desk microphone and logbook.",
+    image: "feature-radio-meetup",
+    imageAlt: "Club members around a table with a transceiver and handheld radios, a U.S. flag behind them.",
     title: "Amateur Radio Club Meetup (W6TAL)",
     summary: "Weekly in-person meetup of the Post 237 Amateur Radio Club. All amateur radio operators are welcome to come and learn.",
     kind: "program",

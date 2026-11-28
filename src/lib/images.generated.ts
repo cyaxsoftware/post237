@@ -148,6 +148,15 @@ export const images = {
       1200
     ]
   },
+  "feature-radio-meetup": {
+    "width": 1412,
+    "height": 941,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
   "feature-va-claims": {
     "width": 1536,
     "height": 1024,
