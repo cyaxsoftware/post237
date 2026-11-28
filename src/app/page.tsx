@@ -98,7 +98,7 @@ export default async function HomePage() {
       <section className={styles.memorial} aria-labelledby="memorial-title">
         <Picture
           name="veteran-statue"
-          alt="Bronze statue of a seated veteran beside the Veterans Memorial Building."
+          alt="Bronze statue of a seated veteran on a granite bench engraved: Greater love hath no man than this, that a man lay down his life for his country."
           sizes="(min-width: 64rem) 580px, 100vw"
           className={styles.inset}
         />
