@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.open-next/
+.wrangler/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+.dev.vars*
+.DS_Store
+Thumbs.db
+.recovery/
