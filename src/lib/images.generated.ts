@@ -19,6 +19,15 @@ export const images = {
       965
     ]
   },
+  "legion-emblem": {
+    "width": 371,
+    "height": 383,
+    "widths": [
+      64,
+      128,
+      192
+    ]
+  },
   "saturday-coffee": {
     "width": 1774,
     "height": 887,

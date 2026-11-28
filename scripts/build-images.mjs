@@ -16,6 +16,8 @@ const images = [
     crop: { centerX: 0.68, aspect: 4 / 3 },
     widths: [480, 720, 965],
   },
+  // Official American Legion emblem: resized only, never redrawn or recoloured.
+  { name: "legion-emblem", master: "official-legion-emblem.png", widths: [64, 128, 192], lossless: true },
   { name: "saturday-coffee", master: "saturday-coffee.png", widths: [480, 800, 1200] },
   { name: "veteran-statue", master: "veteran-statue.png", widths: [480, 800, 1200, 1600] },
 ];
@@ -36,9 +38,10 @@ for (const img of images) {
   const buffer = await pipeline.toBuffer();
   const widths = img.widths.filter((w) => w <= width);
   for (const w of widths) {
-    const resized = sharp(buffer).resize({ width: w });
-    await writeFile(`${OUT}/${img.name}-${w}.avif`, await resized.clone().avif({ quality: 55, effort: 6 }).toBuffer());
-    await writeFile(`${OUT}/${img.name}-${w}.webp`, await resized.clone().webp({ quality: 78 }).toBuffer());
+    const resized = sharp(buffer).resize({ width: w, kernel: "lanczos3" });
+    if (img.lossless) await writeFile(`${OUT}/${img.name}-${w}.png`, await resized.clone().png({ compressionLevel: 9 }).toBuffer());
+    await writeFile(`${OUT}/${img.name}-${w}.avif`, await resized.clone().avif(img.lossless ? { lossless: true } : { quality: 55, effort: 6 }).toBuffer());
+    await writeFile(`${OUT}/${img.name}-${w}.webp`, await resized.clone().webp(img.lossless ? { lossless: true } : { quality: 78 }).toBuffer());
   }
   manifest[img.name] = { width, height, widths };
   console.log(`${img.name}: ${widths.join(", ")}w (${width}x${height})`);
