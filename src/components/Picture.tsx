@@ -2,6 +2,9 @@ import { images } from "@/lib/images.generated";
 
 export type ImageName = keyof typeof images;
 
+/** The official American Legion emblem: always shown whole (never cropped), on a plain panel. */
+export const isEmblem = (name: string) => name === "legion-emblem";
+
 /** The image name if its derivatives have been generated, otherwise undefined. */
 export function findImage(name: string): ImageName | undefined {
   return Object.hasOwn(images, name) ? (name as ImageName) : undefined;

@@ -5,7 +5,7 @@ import { connection } from "next/server";
 import { AudienceLabel } from "@/components/AudienceLabel";
 import { EventList } from "@/components/EventList";
 import { PageMasthead } from "@/components/PageMasthead";
-import { findImage, Picture } from "@/components/Picture";
+import { findImage, isEmblem, Picture } from "@/components/Picture";
 import { getEventSeries, getSite, getUpcomingOccurrences, type Occurrence } from "@/lib/content";
 import { describeSchedule, formatMonth } from "@/lib/format";
 import styles from "./events.module.css";
@@ -49,7 +49,12 @@ export default async function EventsPage() {
               <li key={s.slug} className={styles.card}>
                 {image && (
                   <Link href={`/events/${s.slug}`} tabIndex={-1} aria-hidden="true" className={styles.media}>
-                    <Picture name={image} alt="" sizes="10rem" className={styles.image} />
+                    <Picture
+                      name={image}
+                      alt=""
+                      sizes="10rem"
+                      className={isEmblem(image) ? `${styles.image} ${styles.emblem}` : styles.image}
+                    />
                   </Link>
                 )}
                 <h3 className={styles.cardTitle}>

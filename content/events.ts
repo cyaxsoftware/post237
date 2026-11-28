@@ -48,8 +48,8 @@ export const events: z.input<typeof EventSeries>[] = [
   },
   {
     slug: "general-meeting",
-    image: "feature-general-meeting",
-    imageAlt: "Members seated in a meeting hall facing a lectern and a U.S. flag.",
+    image: "legion-emblem",
+    imageAlt: "The American Legion emblem.",
     title: "Post General Meeting",
     summary: "Monthly business meeting where members vote on Post matters. Social hour before.",
     description:

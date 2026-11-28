@@ -25,7 +25,8 @@ export const images = {
     "widths": [
       64,
       128,
-      192
+      192,
+      371
     ]
   },
   "saturday-coffee": {
@@ -94,15 +95,6 @@ export const images = {
     ]
   },
   "feature-fundraiser": {
-    "width": 1536,
-    "height": 1024,
-    "widths": [
-      480,
-      800,
-      1200
-    ]
-  },
-  "feature-general-meeting": {
     "width": 1536,
     "height": 1024,
     "widths": [

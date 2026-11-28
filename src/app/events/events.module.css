@@ -83,3 +83,10 @@
   border-radius: var(--radius-sm);
   box-shadow: 0 1px 3px rgb(16 27 41 / 0.18);
 }
+
+/* The official emblem is shown whole, never cropped. */
+.emblem {
+  object-fit: contain;
+  padding: 8%;
+  background: #f5ead8;
+}

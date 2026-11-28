@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { PageMasthead } from "@/components/PageMasthead";
-import { findImage, Picture } from "@/components/Picture";
+import { findImage, isEmblem, Picture } from "@/components/Picture";
 import { getPastEvents } from "@/lib/content";
 import { formatDateLong } from "@/lib/format";
 import styles from "./archive.module.css";
@@ -33,7 +33,12 @@ export default async function ArchivePage() {
               <li key={series.slug} className={styles.item}>
                 {image && (
                   <Link href={`/events/${series.slug}`} tabIndex={-1} aria-hidden="true" className={styles.media}>
-                    <Picture name={image} alt="" sizes="12rem" className={styles.image} />
+                    <Picture
+                      name={image}
+                      alt=""
+                      sizes="12rem"
+                      className={isEmblem(image) ? `${styles.image} ${styles.emblem}` : styles.image}
+                    />
                   </Link>
                 )}
                 <p className={styles.date}>

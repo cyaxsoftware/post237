@@ -6,7 +6,7 @@ import { connection } from "next/server";
 import { AudienceLabel } from "@/components/AudienceLabel";
 import { EventList } from "@/components/EventList";
 import { PageMasthead } from "@/components/PageMasthead";
-import { findImage, Picture } from "@/components/Picture";
+import { findImage, isEmblem, Picture } from "@/components/Picture";
 import { getEvent, getEventSeries, getProgram, getSite, getUpcomingOccurrences } from "@/lib/content";
 import { describeSchedule } from "@/lib/format";
 import styles from "../events.module.css";
@@ -119,7 +119,7 @@ export default async function EventPage({ params }: Props) {
               alt={event.imageAlt}
               sizes="(min-width: 64rem) 46rem, 100vw"
               priority
-              className={detail.feature}
+              className={isEmblem(image) ? `${detail.feature} ${detail.emblem}` : detail.feature}
             />
           )}
           {event.status === "cancelled" && (

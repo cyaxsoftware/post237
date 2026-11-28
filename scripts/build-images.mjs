@@ -17,7 +17,7 @@ const images = [
     widths: [480, 720, 965],
   },
   // Official American Legion emblem: resized only, never redrawn or recoloured.
-  { name: "legion-emblem", master: "official-legion-emblem.png", widths: [64, 128, 192], lossless: true },
+  { name: "legion-emblem", master: "official-legion-emblem.png", widths: [64, 128, 192, 371], lossless: true },
   { name: "saturday-coffee", master: "saturday-coffee.png", widths: [480, 800, 1200] },
   { name: "veteran-statue", master: "veteran-statue.png", widths: [480, 800, 1200, 1600] },
   // Pleasanton Veterans Memorial photos: Pleasanton Cultural Arts Council (pleasantonarts.org), credited on the page.
