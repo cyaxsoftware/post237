@@ -1,0 +1,48 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.lg {
+  min-height: 52px;
+  padding: 0.75rem 1.75rem;
+  font-size: 1.25rem;
+}
+
+.button.gold {
+  background: var(--color-gold);
+  color: var(--color-ink);
+  border-color: #c98f27;
+}
+.button.gold:hover {
+  background: #f2bd57;
+}
+
+.button.ivory {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+}
+.button.ivory:hover {
+  background: #fff;
+}
+
+.button.navy {
+  background: var(--color-navy);
+  color: var(--color-light-text);
+}
+.button.navy:hover {
+  background: #0d2f4a;
+}

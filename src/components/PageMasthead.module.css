@@ -1,0 +1,33 @@
+.masthead {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-5) var(--gutter) var(--space-4);
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+}
+
+.rule {
+  display: block;
+  width: 4rem;
+  margin-top: var(--space-2);
+  border-top: 3px solid var(--color-brass);
+}
+
+.intro {
+  max-width: var(--measure);
+  margin-top: var(--space-3);
+  font-size: 1.1875rem;
+}
