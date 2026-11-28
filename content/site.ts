@@ -11,7 +11,7 @@ export const site: z.input<typeof Site> = {
   address: { street: "301 Main Street", city: "Pleasanton", state: "CA", zip: "94566" },
   mailingAddress: { line1: "P.O. Box 823", city: "Pleasanton", state: "CA", zip: "94566" },
   phone: "(925) 398-3684",
-  email: null,
+  email: "calegionpost237@gmail.com",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=301+Main+St+Pleasanton+CA+94566",
   entrance: "Enter from Bernal Avenue.",
   cityRentalUrl:
@@ -22,7 +22,6 @@ export const site: z.input<typeof Site> = {
     { network: "X", url: "https://x.com/legionpost237", handle: "@legionpost237" },
   ],
   verify: [
-    "Public email address: the current site hides it from automated reading; confirm the monitored mailbox.",
     "Entrance wording: the current site says 'Enter from Bernal St.'; confirm the street name and which door visitors use.",
     "Confirm who owns and monitors the Facebook, Instagram and X accounts.",
   ],
